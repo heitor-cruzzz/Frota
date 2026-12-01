@@ -168,11 +168,11 @@
             <span id="stat-total">0</span>
         </div>
         <div class="stat-card">
-            <h3>Bikes Livres 🟢</h3>
+            <h3>Bikes Livres ✅ </h3>
             <span id="stat-livres">0</span>
         </div>
         <div class="stat-card">
-            <h3>Alugadas / Em Uso 🔴</h3>
+            <h3>Alugadas / Em Uso 🚫 </h3>
             <span id="stat-alugadas">0</span>
         </div>
     </div>
@@ -197,8 +197,8 @@
 <script>
     
     let frotaBikes = JSON.parse(localStorage.getItem('frotaBicicletasAluguel')) || [
-        { id: 1, modelo: "Caloi Explorer Aro 29", marca: "Caloi", cor: "Preto/Azul", status: "Livre 🟢", foto: "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=500&q=80" },
-        { id: 2, modelo: "Speed Allez Sprint", marca: "Specialized", cor: "Vermelha", status: "Alugada 🔴", foto: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=500&q=80" },
+        { id: 1, modelo: "Caloi Explorer Aro 29", marca: "Caloi", cor: "Preto/Azul", status: "Livre ✅ ", foto: "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=500&q=80" },
+        { id: 2, modelo: "Speed Allez Sprint", marca: "Specialized", cor: "Vermelha", status: "Alugada 🚫", foto: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=500&q=80" },
         { id: 3, modelo: "Urban City Bike", marca: "Monark", cor: "Verde", status: "Reservada ⏳", foto: "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=500&q=80" }
     ];
  
@@ -230,13 +230,13 @@
  
             let botaoAcao = '';
             if (bike.status.includes('Livre')) {
-                botaoAcao = `<button class="btn-action btn-rent" onclick="mudarStatus(${bike.id}, 'Alugada 🔴')">Alugar</button>`;
+                botaoAcao = `<button class="btn-action btn-rent" onclick="mudarStatus(${bike.id}, 'Alugada 🚫')">Alugar</button>`;
             } else if (bike.status.includes('Alugada')) {
                 botaoAcao = `<button class="btn-action btn-reserve" onclick="mudarStatus(${bike.id}, 'Reservada ⏳')">Reservar Fila</button>`;
             } else if (bike.status.includes('Reservada')) {
-                botaoAcao = `<button class="btn-action btn-return" onclick="mudarStatus(${bike.id}, 'Livre 🟢')">Liberar Bike</button>`;
+                botaoAcao = `<button class="btn-action btn-return" onclick="mudarStatus(${bike.id}, 'Livre ✅')">Liberar Bike</button>`;
             } else {
-                botaoAcao = `<button class="btn-action btn-return" onclick="mudarStatus(${bike.id}, 'Livre 🟢')">Concluir Manutenção</button>`;
+                botaoAcao = `<button class="btn-action btn-return" onclick="mudarStatus(${bike.id}, 'Livre ✅')">Concluir Manutenção</button>`;
             }
  
             container.innerHTML += `
